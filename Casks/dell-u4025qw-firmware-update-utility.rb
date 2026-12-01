@@ -1,6 +1,6 @@
 cask "dell-u4025qw-firmware-update-utility" do
-    version "M3T105"
-    sha256 "007b5447d1da8f063dd0f8367c2ba761e3e8b61e41ba50fcb52ae74946d2e645"
+    version "M3T106"
+    sha256 "2dd945650ce9dc31a32ff9029971fd9494cd3d40bee59723cd6e91ee3ab8c816"
   
     url "https://dl.dell.com/FOLDER13750555M/1/Dell_U4025QW_FWUpdate_#{version}_Mac.pkg"
     name "Firmware Update Package for U4025QW monitor."
