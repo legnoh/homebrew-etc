@@ -5,21 +5,21 @@
 class HapSwitchCommand < Formula
   desc "This app provides homekit virtual switch devices executing local commands.\n"
   homepage "https://github.com/legnoh/hap-switch-command"
-  version "0.0.86"
+  version "0.0.87"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/legnoh/hap-switch-command/releases/download/0.0.86/hap-switch-command_0.0.86_darwin_amd64.tar.gz"
-      sha256 "fcdca84fa2e9f1457fcd15a8984582a4d506dbdd58a41834032f713a15e72d58"
+      url "https://github.com/legnoh/hap-switch-command/releases/download/0.0.87/hap-switch-command_0.0.87_darwin_amd64.tar.gz"
+      sha256 "98f8c0aebfed31c10547e3a128c80b34f27cb96e9e9611c29467bb6646ea001e"
 
       define_method(:install) do
         bin.install "hap-switch-command"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/legnoh/hap-switch-command/releases/download/0.0.86/hap-switch-command_0.0.86_darwin_arm64.tar.gz"
-      sha256 "e71e87b16fc424df198e1f0ab7ce5591131fd6c54383e7f4f94b6706e119fddd"
+      url "https://github.com/legnoh/hap-switch-command/releases/download/0.0.87/hap-switch-command_0.0.87_darwin_arm64.tar.gz"
+      sha256 "42413056c044ed0685685b659e83a7c65ea02a7a7e55533a354233fcbdeda388"
 
       define_method(:install) do
         bin.install "hap-switch-command"
@@ -29,15 +29,15 @@ class HapSwitchCommand < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/legnoh/hap-switch-command/releases/download/0.0.86/hap-switch-command_0.0.86_linux_amd64.tar.gz"
-      sha256 "7b9567040563a029ea21562f0ccdb33e52e3ab89eee65b1003791524e0426fc9"
+      url "https://github.com/legnoh/hap-switch-command/releases/download/0.0.87/hap-switch-command_0.0.87_linux_amd64.tar.gz"
+      sha256 "c5145f579f465dd56c4f6d1d696c5e7ba1b08a9654f1ceda055ecbff91000cb7"
       define_method(:install) do
         bin.install "hap-switch-command"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/legnoh/hap-switch-command/releases/download/0.0.86/hap-switch-command_0.0.86_linux_arm64.tar.gz"
-      sha256 "4f5b3a5dea32a008ba82f32c73a7a7758afadd1200fe2daba3869a34bd3a0e66"
+      url "https://github.com/legnoh/hap-switch-command/releases/download/0.0.87/hap-switch-command_0.0.87_linux_arm64.tar.gz"
+      sha256 "df918d63e9b53432e6275da877796fbfe28d8955a5dfac053ef82cc4b3fc0e2e"
       define_method(:install) do
         bin.install "hap-switch-command"
       end
