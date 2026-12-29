@@ -9,7 +9,7 @@ cask "scantoshelf" do
 
   depends_on arch: :arm64
   depends_on formula: "sane-backends"
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "ScanToShelf.app"
 end
