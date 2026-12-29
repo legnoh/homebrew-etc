@@ -1,6 +1,6 @@
 cask "tsuzuri" do
-  version "1.29"
-  sha256 "3d1dc8ba3abaf9b2ebbc516d07df6de170eabd4cfc298dfefd0abae00a85c14c"
+  version "1.30"
+  sha256 "893028f2e26d2cd159fab789d1f69569a481ede51571a0b3332e6d5cc45300bf"
 
   url "https://github.com/legnoh/tsuzuri/releases/download/v#{version}/Tsuzuri-#{version}.zip"
   name "Tsuzuri"
@@ -9,7 +9,7 @@ cask "tsuzuri" do
 
   depends_on arch: :arm64
   depends_on formula: "sane-backends"
-  depends_on macos: :ventura
+  depends_on macos: :tahoe
 
   app "Tsuzuri.app"
 end
