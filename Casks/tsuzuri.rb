@@ -1,6 +1,6 @@
 cask "tsuzuri" do
-  version "1.27"
-  sha256 "c9685329120b6d5c2f081dacf7f8c69026d484e61ee89f74a0a4177b12f2430b"
+  version "1.28"
+  sha256 "d82adeb1fed870775181a704cbbf4055fcd68cd97f1d083f574525132d614e0f"
 
   url "https://github.com/legnoh/tsuzuri/releases/download/v#{version}/Tsuzuri-#{version}.zip"
   name "Tsuzuri"
