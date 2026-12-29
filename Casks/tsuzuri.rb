@@ -1,9 +1,9 @@
-cask "scantoshelf" do
-  version "1.25"
-  sha256 "e1640363b635aab2abe14a8130cc945168022b1612f3b2743583441db0321f7c"
+cask "tsuzuri" do
+  version "1.26"
+  sha256 "7ba3a7cb7d5c1a004c1399b79ee8062d731fda80e8f728dee8f34afc7b5da6ab"
 
   url "https://github.com/legnoh/ScanToShelf/releases/download/v#{version}/ScanToShelf-#{version}.zip"
-  name "ScanToShelf"
+  name "綴"
   desc "ScanSnap iX110 document scanner with OCR and filing suggestions"
   homepage "https://github.com/legnoh/ScanToShelf"
 
@@ -11,5 +11,5 @@ cask "scantoshelf" do
   depends_on formula: "sane-backends"
   depends_on macos: :ventura
 
-  app "ScanToShelf.app"
+  app "綴.app"
 end
