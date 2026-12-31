@@ -1,0 +1,40 @@
+name: Bottle smart-meter-monitor
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bottle:
+    strategy:
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Build and test bottle
+        shell: bash
+        run: |
+          set -euo pipefail
+          formula=legnoh/etc/smart-meter-monitor
+          brew tap legnoh/etc
+          brew trust --formula "$formula"
+          brew install --build-bottle "$formula"
+          brew test "$formula"
+          version="$(brew info --json=v2 "$formula" | jq -r '.formulae[0].versions.stable')"
+          mkdir bottles
+          cd bottles
+          brew bottle --json --root-url "https://github.com/legnoh/smart-meter-monitor/releases/download/v$version" "$formula"
+
+      - name: Upload bottle
+        uses: actions/upload-artifact@v7
+        with:
+          name: bottle-${{ matrix.runner }}
+          path: bottles/*
+          if-no-files-found: error
