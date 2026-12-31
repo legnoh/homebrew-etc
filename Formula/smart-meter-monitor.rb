@@ -47,6 +47,13 @@ class SmartMeterMonitor < Formula
     end
   end
 
+  bottle do
+    root_url "https://github.com/legnoh/smart-meter-monitor/releases/download/v0.3.0"
+    rebuild 1
+    sha256 cellar: :any_skip_relocation, arm64_linux: "a93ff18008bbda706d42b437f080e9093373d2a70101bc3ca5a09566e1d10eb8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "12c7d6f4ee25e63f69a364d00249e5535765801d0a34904c5c5df39ec4c9b39b"
+  end
+
   service do
     run [opt_bin/"smart-meter-monitor", "start", "--config", etc/"smart-meter-monitor/config.toml"]
     keep_alive true
