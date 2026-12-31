@@ -5,12 +5,12 @@
 class SmartMeterMonitor < Formula
   desc "Wi-SUN B-route smart meter monitor with Discord alerts"
   homepage "https://github.com/legnoh/smart-meter-monitor"
-  version "0.4.0"
+  version "0.5.0"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/legnoh/smart-meter-monitor/releases/download/v0.4.0/smart-meter-monitor-darwin-amd64.tar.gz"
-      sha256 "d1edb3fe552fe7d594fe9f1acde41cb01e739bf5f04800d54104344a72de8f42"
+      url "https://github.com/legnoh/smart-meter-monitor/releases/download/v0.5.0/smart-meter-monitor-darwin-amd64.tar.gz"
+      sha256 "209ef4703c08058ef01636a8b29ffda61e0749d692ca48c3f2ee1b295d520fc4"
 
       define_method(:install) do
         bin.install "smart-meter-monitor"
@@ -18,8 +18,8 @@ class SmartMeterMonitor < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/legnoh/smart-meter-monitor/releases/download/v0.4.0/smart-meter-monitor-darwin-arm64.tar.gz"
-      sha256 "53574a2adc3034809865730542b83858f6a71337c3ebd51a365a8b40f2514972"
+      url "https://github.com/legnoh/smart-meter-monitor/releases/download/v0.5.0/smart-meter-monitor-darwin-arm64.tar.gz"
+      sha256 "3e4d7e823f090c7958266a7cda4d7965d58e4939da8729ead6041d99ef35587e"
 
       define_method(:install) do
         bin.install "smart-meter-monitor"
@@ -30,16 +30,16 @@ class SmartMeterMonitor < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/legnoh/smart-meter-monitor/releases/download/v0.4.0/smart-meter-monitor-linux-amd64.tar.gz"
-      sha256 "25a7dd3a4df09dad86bd91d7aadd7f40d1cfd309b8c2ec0f8201519a469ee229"
+      url "https://github.com/legnoh/smart-meter-monitor/releases/download/v0.5.0/smart-meter-monitor-linux-amd64.tar.gz"
+      sha256 "8295b3ed435924a2c236ca60039ed777cf6998160496cd629bc305da6bae3d86"
       define_method(:install) do
         bin.install "smart-meter-monitor"
         (etc/"smart-meter-monitor").install "config.example.toml"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/legnoh/smart-meter-monitor/releases/download/v0.4.0/smart-meter-monitor-linux-arm64.tar.gz"
-      sha256 "c80361d19edafb711d5177160dc947e9957554bcd615322ec4426bef4bca0a7a"
+      url "https://github.com/legnoh/smart-meter-monitor/releases/download/v0.5.0/smart-meter-monitor-linux-arm64.tar.gz"
+      sha256 "55c96b0509bfac9f82c78847142dc56da68a72f7a34d426084b17a34bcc88bcf"
       define_method(:install) do
         bin.install "smart-meter-monitor"
         (etc/"smart-meter-monitor").install "config.example.toml"
@@ -48,9 +48,9 @@ class SmartMeterMonitor < Formula
   end
 
   bottle do
-    root_url "https://github.com/legnoh/smart-meter-monitor/releases/download/v0.4.0"
-    sha256 cellar: :any_skip_relocation, arm64_linux: "c3c6cbc3a4cb55ebe6e0d97bc46fcca639811ae471132b66070f1ff5fed4ac9c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "412fc6c7c0b4bf4d13d2c93c02847d8a9a5ad3126ca16235b54928090dd19461"
+    root_url "https://github.com/legnoh/smart-meter-monitor/releases/download/v0.5.0"
+    sha256 cellar: :any_skip_relocation, arm64_linux: "81d97e55edaa58f8a6163ae75b95c79ecb885e9ed6d6347174482d4b2b2edf15"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "fa1c9618ef1f00963674f2d8fc72d1436de6d01ce575a888d5de9b1d149222d9"
   end
 
   service do
