@@ -2,6 +2,11 @@ name: Bottle smart-meter-monitor
 
 on:
   workflow_dispatch:
+    inputs:
+      formula_ref:
+        description: Branch containing the candidate formula
+        required: false
+        default: main
 
 permissions:
   contents: read
@@ -20,10 +25,15 @@ jobs:
 
       - name: Build and test bottle
         shell: bash
+        env:
+          FORMULA_REF: ${{ inputs.formula_ref }}
         run: |
           set -euo pipefail
           formula=legnoh/etc/smart-meter-monitor
           brew tap legnoh/etc
+          tap_path="$(brew --repository legnoh/etc)"
+          git -C "$tap_path" fetch origin "refs/heads/$FORMULA_REF"
+          git -C "$tap_path" checkout --detach FETCH_HEAD
           brew trust --formula "$formula"
           brew install --build-bottle "$formula"
           brew test "$formula"
