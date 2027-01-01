@@ -5,21 +5,21 @@
 class ImmichImporter < Formula
   desc "This app is a daemon that converts Reminders.app data into metrics in Prometheus Exporter format and provides them.\n"
   homepage "https://github.com/legnoh/immich-importer"
-  version "0.0.9"
+  version "0.0.10"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/legnoh/immich-importer/releases/download/0.0.9/immich-importer_0.0.9_darwin_amd64.tar.gz"
-      sha256 "874768f162ce65717931d2250b446995042b8fc03e5d822e8486542ddd04e28d"
+      url "https://github.com/legnoh/immich-importer/releases/download/0.0.10/immich-importer_0.0.10_darwin_amd64.tar.gz"
+      sha256 "787447a34eec7ff88860269a762eacaab62be35fdeb4f3684a80d4a5c284995d"
 
       define_method(:install) do
         bin.install "immich-importer"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/legnoh/immich-importer/releases/download/0.0.9/immich-importer_0.0.9_darwin_arm64.tar.gz"
-      sha256 "67b134018fd4341a4e3f63ebd2a23111b5096d5d82969186571534f8ce878d59"
+      url "https://github.com/legnoh/immich-importer/releases/download/0.0.10/immich-importer_0.0.10_darwin_arm64.tar.gz"
+      sha256 "a6eac10ae1af3eb67168a3f34c8f38a69c6ad775212202a3cc2ffcf79a19af48"
 
       define_method(:install) do
         bin.install "immich-importer"
@@ -29,15 +29,15 @@ class ImmichImporter < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/legnoh/immich-importer/releases/download/0.0.9/immich-importer_0.0.9_linux_amd64.tar.gz"
-      sha256 "500ceb91f6a9ee49d86a814566a2f2caef86692d85b6b05fe083b7131da9d625"
+      url "https://github.com/legnoh/immich-importer/releases/download/0.0.10/immich-importer_0.0.10_linux_amd64.tar.gz"
+      sha256 "900b7bb4e5235e9967d45e83c16477ea1ae86d7a8fcc59c46bfffda3a62d85be"
       define_method(:install) do
         bin.install "immich-importer"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/legnoh/immich-importer/releases/download/0.0.9/immich-importer_0.0.9_linux_arm64.tar.gz"
-      sha256 "bc52403e0918b28296eb8cd413a67e288dc2ecabc40b35c11e25edf9b6eed383"
+      url "https://github.com/legnoh/immich-importer/releases/download/0.0.10/immich-importer_0.0.10_linux_arm64.tar.gz"
+      sha256 "959befa4d01e9b3f8e9046aac53d631fdff188678f5c9df07c4df5c2268c500d"
       define_method(:install) do
         bin.install "immich-importer"
       end
@@ -45,7 +45,7 @@ class ImmichImporter < Formula
   end
 
   def caveats
-    <<~EOS
+    <<~'EOS'
       Please check usage at README:
           https://github.com/legnoh/immich-importer/blob/main/README.md
     EOS
